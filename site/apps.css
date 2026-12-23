@@ -1,0 +1,67 @@
+/* Written by the build from each app's own style sheet. */
+
+:root[data-app="photonym"] {
+  --hue-1: #6d5efc;
+  --hue-2: #18b4f0;
+  --hue-3: #d946ef;
+}
+
+.app-card[data-app="photonym"],
+.film-sheet[data-app="photonym"] {
+  --fill-app: #5a48ee;
+}
+
+:root[data-app="cadentia"] {
+  --hue-1: #10b981;
+  --hue-2: #0ea5e9;
+  --hue-3: #a3e635;
+}
+
+.app-card[data-app="cadentia"],
+.film-sheet[data-app="cadentia"] {
+  --fill-app: #047857;
+}
+
+:root[data-app="heliogram"] {
+  --hue-1: #ff8a00;
+  --hue-2: #ff2d78;
+  --hue-3: #7c3aed;
+}
+
+.app-card[data-app="heliogram"],
+.film-sheet[data-app="heliogram"] {
+  --fill-app: #b93d0a;
+}
+
+:root[data-app="drawgate"] {
+  --hue-1: #0a84ff;
+  --hue-2: #30d5c8;
+  --hue-3: #bf5af2;
+}
+
+.app-card[data-app="drawgate"],
+.film-sheet[data-app="drawgate"] {
+  --fill-app: #0061cc;
+}
+
+:root[data-app="covenara"] {
+  --hue-1: #6366f1;
+  --hue-2: #14b8a6;
+  --hue-3: #a855f7;
+}
+
+.app-card[data-app="covenara"],
+.film-sheet[data-app="covenara"] {
+  --fill-app: #4338ca;
+}
+
+:root[data-app="hushpoint"] {
+  --hue-1: #16a34a;
+  --hue-2: #0891b2;
+  --hue-3: #6366f1;
+}
+
+.app-card[data-app="hushpoint"],
+.film-sheet[data-app="hushpoint"] {
+  --fill-app: #137a3a;
+}

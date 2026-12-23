@@ -1,0 +1,17 @@
+{
+  "name": "hanish-tolana.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The home page of Drawgate, Covenara, Photonym, Cadentia, Heliogram and Hushpoint: small, free apps that keep your files on your device.",
+  "homepage": "https://hanish-tolana.github.io/",
+  "repository": "github:hanish-tolana/hanish-tolana.github.io",
+  "license": "MIT",
+  "author": "hanish-tolana",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "check:live": "node scripts/check.mjs --live"
+  },
+  "engines": { "node": ">=20" }
+}
