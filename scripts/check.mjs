@@ -20,7 +20,9 @@ const has = (f) => files.includes(f);
 const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const home = read('index.html');
 const cards = [...home.matchAll(/<a class="btn primary" href="\/([a-z-]+)\//g)].map((m) => m[1]);
-const pages = files.filter((f) => f.endsWith('.html'));
+// Google Search Console's proof of ownership ends in .html but is one line of text, not a page.
+const proofs = files.filter((f) => /^google[0-9a-f]+\.html$/.test(f));
+const pages = files.filter((f) => f.endsWith('.html') && !proofs.includes(f));
 const old = pages.filter((f) => f.includes('/'));
 
 // ---- pages
@@ -73,6 +75,7 @@ for (const c of cards) ok(maps.includes(`${BASE}${c}/sitemap.xml`), `sitemap.xml
 ok(maps.includes(`${BASE}pages.xml`) && read('pages.xml').includes(`<loc>${BASE}</loc>`), 'sitemap.xml leaves out the home page');
 ok(read('robots.txt').includes(`Sitemap: ${BASE}sitemap.xml`) && !/Disallow: \S/.test(read('robots.txt')), 'robots.txt should allow everything and name the site map');
 ok(/name="robots" content="noindex"/.test(read('404.html')), '404.html should stay out of search results');
+ok(proofs.length > 0 && proofs.every((f) => read(f) === `google-site-verification: ${f}`), 'the file that proves ownership to Google Search Console is missing or changed');
 
 // ---- old addresses
 ok(old.length >= 6, 'old addresses are missing');
@@ -99,7 +102,7 @@ if (process.argv.includes('--live')) {
   };
   const live = await ask(BASE);
   ok(live.ok && (await live.text()).includes(`<title>${/<title>([^<]*)</.exec(home)[1]}</title>`), `${BASE} answered ${live.status} or shows something else`);
-  const links = [...new Set([...outside, ...maps, ...old.map((f) => BASE + f.replace(/index\.html$/, '')), `${BASE}robots.txt`, `${BASE}media/share.jpg`].map((u) => u.split('#')[0]))].filter((u) => !u.includes('/issues/new'));
+  const links = [...new Set([...outside, ...maps, ...old.map((f) => BASE + f.replace(/index\.html$/, '')), `${BASE}robots.txt`, `${BASE}media/share.jpg`, ...proofs.map((f) => BASE + f)].map((u) => u.split('#')[0]))].filter((u) => !u.includes('/issues/new'));
   const queue = [...links];
   await Promise.all(Array.from({ length: 6 }, async () => {
     while (queue.length) { const u = queue.shift(); const r = await ask(u, { method: 'HEAD' }); ok(r.ok, `${u} answered ${r.status}`); }
