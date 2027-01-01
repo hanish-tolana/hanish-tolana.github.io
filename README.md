@@ -2,7 +2,7 @@
 
 # hanish-tolana.github.io
 
-The home page of six small, free apps that keep your files on your own device: **<https://hanish-tolana.github.io/>**
+The home page of seven small, free apps that keep your files on your own device: **<https://hanish-tolana.github.io/>**
 
 <!-- apps -->
 | App | What it is for | |
@@ -13,6 +13,7 @@ The home page of six small, free apps that keep your files on your own device: *
 | **Drawgate** | USB Port Blocker & Data Leak Prevention | [Open](https://hanish-tolana.github.io/usb-port-blocker/) · [Code](https://github.com/hanish-tolana/usb-port-blocker) |
 | **Covenara** | GRC Compliance Tracker | [Open](https://hanish-tolana.github.io/grc-compliance-tracker/) · [Code](https://github.com/hanish-tolana/grc-compliance-tracker) |
 | **Hushpoint** | .env Checker & Secret Scanner | [Open](https://hanish-tolana.github.io/env-secret-scanner/) · [Code](https://github.com/hanish-tolana/env-secret-scanner) |
+| **Vowfolio** | Wedding Album Maker & Photo Book Designer | [Open](https://hanish-tolana.github.io/wedding-album-maker/) · [Code](https://github.com/hanish-tolana/wedding-album-maker) |
 <!-- /apps -->
 
 ## What the page does

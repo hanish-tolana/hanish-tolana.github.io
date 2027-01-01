@@ -26,7 +26,7 @@ const pages = files.filter((f) => f.endsWith('.html') && !proofs.includes(f));
 const old = pages.filter((f) => f.includes('/'));
 
 // ---- pages
-ok(cards.length === 6, `the home page shows ${cards.length} apps`);
+ok(cards.length === 7, `the home page shows ${cards.length} apps`);
 const outside = new Set();
 for (const f of pages) {
   const html = read(f);

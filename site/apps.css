@@ -66,6 +66,17 @@
   --fill-app: #137a3a;
 }
 
+:root[data-app="vowfolio"] {
+  --hue-1: #c2325f;
+  --hue-2: #c97f35;
+  --hue-3: #6b3fa8;
+}
+
+.app-card[data-app="vowfolio"],
+.film-sheet[data-app="vowfolio"] {
+  --fill-app: #a81f4d;
+}
+
 :root[data-app="montelume"] {
   --hue-1: #ffb648;
   --hue-2: #ff7a45;

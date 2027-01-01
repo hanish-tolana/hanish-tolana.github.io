@@ -262,6 +262,17 @@
   border-radius: var(--r-xl);
 }
 
+/* With an odd number of apps the last one takes the whole row: picture left, words right. */
+@media (min-width: 820px) {
+  .app-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+  }
+}
+
 .shot {
   position: relative;
   display: block;
