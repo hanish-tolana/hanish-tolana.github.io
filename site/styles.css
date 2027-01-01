@@ -396,6 +396,58 @@
   text-decoration-color: currentColor;
 }
 
+/* ------------------------------------------------------------------ the newest app, with its film */
+
+.premiere {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--r-xl);
+}
+
+.premiere video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--r-xl) - 10px);
+  background: #17181b;
+}
+
+.premiere-body {
+  padding: 18px 14px 14px;
+}
+
+.premiere-body > p {
+  margin: 16px 0;
+  color: var(--text-2);
+}
+
+.premiere-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.premiere-body li {
+  padding: 9px 0;
+  border-top: 1px solid var(--separator);
+}
+
+.premiere-body > .premiere-note {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--separator);
+  font-size: 0.93rem;
+}
+
+@media (min-width: 1000px) {
+  .premiere {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
 /* ------------------------------------------------------------------ promises */
 
 .promises {
