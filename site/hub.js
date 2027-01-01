@@ -22,6 +22,7 @@ function draw() {
   const shown = typed || showAll ? found : found.slice(0, FIRST);
   list.append(...shown.map((j) => j.el));
   for (const j of jobs) j.el.hidden = !shown.includes(j);
+  list.scrollTop = 0;
   $('none').hidden = found.length > 0;
   more.hidden = Boolean(typed);
   $('found').textContent = !typed ? '' : found.length ? `${found.length} ${found.length === 1 ? 'match' : 'matches'}. First: ${found[0].label}, with ${found[0].app}.` : 'Nothing matches.';

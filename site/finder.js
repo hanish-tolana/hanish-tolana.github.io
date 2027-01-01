@@ -1,6 +1,6 @@
 // Finds the job that fits what someone typed. No page needed, so it can be tested on its own.
 
-const SKIP = new Set('a an and any app apps are be can could do does for free from get have help how i if in is it its like me my need of on online or our please safe should some that the there this to tool tools use want way we what when where which who will with without you your'.split(' '));
+const SKIP = new Set('a an and any app apps are be can could do does for free from get have help how i if in is it its like me my need of on online or our please safe should some that the there this to tool tools under use want way we what when where which who will with without you your'.split(' '));
 
 /** Lower case, no accents, and one spelling for words people write in several ways. */
 export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')

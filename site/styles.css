@@ -154,8 +154,12 @@
 .jobs {
   display: grid;
   align-content: start;
+  max-height: min(68vh, 540px); /* a long list scrolls in its own box */
   margin: 0;
   padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
   list-style: none;
 }
 
@@ -235,6 +239,10 @@
   .finder-box,
   .finder .all {
     display: none;
+  }
+
+  .jobs {
+    max-height: none;
   }
 
   .jobs li[hidden] {
