@@ -277,7 +277,7 @@ export function reveal(root = document) {
         }
       }
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    { rootMargin: '100% 0px 45% 0px', threshold: 0 }, // early enough that a quick swipe on a phone never meets an empty place
   );
   els.forEach((el, i) => {
     if (!el.style.getPropertyValue('--reveal-delay') && el.dataset.reveal) el.style.setProperty('--reveal-delay', `${Number(el.dataset.reveal) * 70}ms`);

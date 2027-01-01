@@ -77,12 +77,6 @@
   --fill-app: #a81f4d;
 }
 
-:root[data-app="montelume"] {
-  --hue-1: #ffb648;
-  --hue-2: #ff7a45;
-  --hue-3: #7c6cf5;
-}
-
 :root[data-app="mumbai"] {
   --hue-1: #ffb74a;
   --hue-2: #f0703c;
