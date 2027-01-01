@@ -12,7 +12,7 @@ const first = (q) => findJobs(jobs, q)[0]?.label;
 test('the page lists every job with its own words', () => {
   assert.ok(jobs.length >= 20);
   assert.equal(new Set(jobs.map((j) => j.label)).size, jobs.length);
-  assert.equal(new Set(jobs.map((j) => j.id)).size, 9);
+  assert.equal(new Set(jobs.map((j) => j.id)).size, 8);
 });
 
 test('what people type leads to the right job', () => {
@@ -46,19 +46,18 @@ test('what people type leads to the right job', () => {
     'word count': 'Count words and characters',
     'remove duplicates': 'Remove duplicate lines from a list',
     'text diff': 'Compare two texts',
-    'video editor': 'Edit a video',
-    'cut a video': 'Edit a video',
-    'tiktok video': 'Turn a wide video into a tall one',
-    subtitles: 'Add captions to a video',
-    'blur a face': 'Hide a face or a number plate in a video',
-    'batch convert video': 'Convert many videos at once',
   };
   const wrong = Object.entries(want).filter(([q, label]) => first(q) !== label).map(([q, label]) => `"${q}": ${first(q)} instead of ${label}`);
   assert.deepEqual(wrong, []);
 });
 
+test('the list has only apps with their own website, and no number', () => {
+  for (const j of jobs) assert.match(j.href, /^\/[a-z0-9-]+\//, j.label);
+  assert.match(html, />Show all<\/button>/);
+});
+
 test('an app name finds that app', () => {
-  for (const name of ['Photonym', 'cadentia', 'Heliogram', 'Drawgate', 'Covenara', 'hushpoint', 'Montelume']) {
+  for (const name of ['Photonym', 'cadentia', 'Heliogram', 'Drawgate', 'Covenara', 'hushpoint']) {
     const found = findJobs(jobs, name);
     assert.ok(found.length > 0 && found.every((j) => j.app.toLowerCase() === name.toLowerCase()), name);
   }

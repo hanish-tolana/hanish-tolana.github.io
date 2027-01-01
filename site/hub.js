@@ -30,7 +30,7 @@ function draw() {
 more.addEventListener('click', () => {
   showAll = !showAll;
   more.setAttribute('aria-expanded', String(showAll));
-  more.textContent = showAll ? 'Show fewer' : `Show all ${jobs.length}`;
+  more.textContent = showAll ? 'Show fewer' : 'Show all';
   draw();
 });
 input.addEventListener('input', draw);
