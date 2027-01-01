@@ -364,6 +364,7 @@
 }
 
 .app-card .btn.primary,
+.premiere[data-app="montelume"] .btn.primary,
 .film-sheet .btn.primary {
   --btn-bg: var(--fill-app);
   color: #fff;
@@ -371,6 +372,7 @@
 }
 
 .app-card .btn.primary:hover,
+.premiere[data-app="montelume"] .btn.primary:hover,
 .film-sheet .btn.primary:hover {
   --btn-bg: color-mix(in oklab, var(--fill-app) 88%, #000);
 }
@@ -445,6 +447,10 @@
   border-top: 1px solid var(--separator);
 }
 
+[data-app="montelume"] .premiere-body .app-go {
+  margin: 10px 0 20px;
+}
+
 .premiere-body > .premiere-note {
   margin: 0;
   padding-top: 14px;
@@ -456,6 +462,20 @@
   .premiere {
     grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
     align-items: center;
+  }
+
+  .premiere[data-app="montelume"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-app="montelume"] .premiere-body {
+    padding: 22px 24px 20px;
+  }
+
+  [data-app="montelume"] .premiere-body ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
   }
 }
 

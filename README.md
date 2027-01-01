@@ -16,6 +16,8 @@ The home page of seven small, free apps that keep your files on your own device:
 | **Vowfolio** | Wedding Album Maker & Photo Book Designer | [Open](https://hanish-tolana.github.io/wedding-album-maker/) · [GitHub](https://github.com/hanish-tolana/wedding-album-maker) |
 <!-- /apps -->
 
+**Montelume**, a free video editor and batch converter for Windows and Mac. Its code is not public. [Film and downloads](https://hanish-tolana.github.io/#montelume)
+
 ## What the page does
 
 - **Finds the right app by the job.** Type "photo location", "Wi-Fi code" or "passport" and the list narrows to the app and the exact screen that does it. Press `/` to start typing. The search runs in the page; nothing you type is sent anywhere.
@@ -57,5 +59,7 @@ Something the apps should do, or a link that leads nowhere? [Open an issue](http
 ## License
 
 All rights reserved, see [LICENSE](LICENSE). The apps are free to use. The typeface is [Inter](https://rsms.me/inter/), under the SIL Open Font License.
+
+Montelume: its film, pictures, name, logo and app are © 2027 Hanish Tolana, all rights reserved. The sample footage and music in the film belong to the people named on the page.
 
 Mumbai Unlocked: its pictures, name and icon are all rights reserved. Map data © OpenStreetMap contributors.
