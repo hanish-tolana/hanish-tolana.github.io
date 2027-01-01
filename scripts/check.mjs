@@ -19,7 +19,8 @@ const files = fs.readdirSync(SITE, { recursive: true, withFileTypes: true }).fil
 const has = (f) => files.includes(f);
 const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const home = read('index.html');
-const cards = [...home.matchAll(/<a class="btn primary" href="\/([a-z-]+)\//g)].map((m) => m[1]);
+const GAME = 'mumbai-open-world-driving-game'; // has its own site and its own section, and is not one of the apps
+const cards = [...home.matchAll(/<a class="btn primary" href="\/([a-z-]+)\//g)].map((m) => m[1]).filter((r) => r !== GAME);
 // Google Search Console's proof of ownership ends in .html but is one line of text, not a page.
 const proofs = files.filter((f) => /^google[0-9a-f]+\.html$/.test(f));
 const pages = files.filter((f) => f.endsWith('.html') && !proofs.includes(f));
@@ -42,7 +43,7 @@ for (const f of pages) {
     if (ref.startsWith('#')) { ok(html.includes(`id="${ref.slice(1)}"`), `${f}: no section ${ref}`); continue; }
     ok(ref.startsWith('/'), `${f}: "${ref}" should start with / (this page can be shown at any address)`);
     const to = ref.slice(1).split(/[?#]/)[0];
-    if (cards.includes(to.split('/')[0])) outside.add(BASE + ref.slice(1));
+    if ([GAME, ...cards].includes(to.split('/')[0])) outside.add(BASE + ref.slice(1));
     else ok(has(to || 'index.html') || has(`${to}index.html`), `${f}: "${ref}" does not exist`);
   }
   for (const m of html.matchAll(/<(?:script|link|img|source|video)\b[^>]*\b(?:src|href)="(https?:[^"]+)"/g)) ok(m[0].includes('rel="canonical"'), `${f}: loads ${m[1]} from another site`);
@@ -72,6 +73,7 @@ ok(items.length === cards.length && cards.every((c) => items.includes(`${BASE}${
 for (const q of kind('FAQPage')?.mainEntity || []) ok(seen.includes(q.name) && seen.includes(q.acceptedAnswer.text), `the question "${q.name}" is not on the page as written`);
 const maps = [...read('sitemap.xml').matchAll(/<loc>([^<]+)/g)].map((m) => m[1]);
 for (const c of cards) ok(maps.includes(`${BASE}${c}/sitemap.xml`), `sitemap.xml leaves out ${c}`);
+ok(home.includes(`href="/${GAME}/"`) && read('pages.xml').includes(`<loc>${BASE}${GAME}/</loc>`), 'the game is missing on the page or in pages.xml');
 ok(maps.includes(`${BASE}pages.xml`) && read('pages.xml').includes(`<loc>${BASE}</loc>`), 'sitemap.xml leaves out the home page');
 ok(read('robots.txt').includes(`Sitemap: ${BASE}sitemap.xml`) && !/Disallow: \S/.test(read('robots.txt')), 'robots.txt should allow everything and name the site map');
 ok(/name="robots" content="noindex"/.test(read('404.html')), '404.html should stay out of search results');

@@ -459,6 +459,46 @@
   }
 }
 
+/* the game: one large picture, three small ones */
+
+.play-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-radius: calc(var(--r-xl) - 10px);
+}
+
+.play-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.play-shots img:first-child {
+  grid-column: 1 / -1;
+  border-radius: calc(var(--r-xl) - 10px);
+}
+
+.play .premiere-note a {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.play .app-go {
+  margin: 14px 0 18px;
+}
+
+@media (min-width: 1000px) {
+  .play {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  }
+
+  .play .play-shots {
+    order: 2;
+  }
+}
+
 /* ------------------------------------------------------------------ promises */
 
 .promises {

@@ -59,3 +59,5 @@ Something the apps should do, or a link that leads nowhere? [Open an issue](http
 All rights reserved, see [LICENSE](LICENSE). The apps are free to use. The typeface is [Inter](https://rsms.me/inter/), under the SIL Open Font License.
 
 Montelume: its film, pictures, name, logo and app are © 2027 Hanish Tolana, all rights reserved. The sample footage and music in the film belong to the people named on the page.
+
+Mumbai Unlocked: its pictures, name and icon are all rights reserved. Map data © OpenStreetMap contributors.

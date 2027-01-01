@@ -82,3 +82,9 @@
   --hue-2: #ff7a45;
   --hue-3: #7c6cf5;
 }
+
+:root[data-app="mumbai"] {
+  --hue-1: #ffb74a;
+  --hue-2: #f0703c;
+  --hue-3: #c2416b;
+}

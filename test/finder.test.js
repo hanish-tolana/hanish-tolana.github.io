@@ -12,11 +12,12 @@ const first = (q) => findJobs(jobs, q)[0]?.label;
 test('the page lists every job with its own words', () => {
   assert.ok(jobs.length >= 20);
   assert.equal(new Set(jobs.map((j) => j.label)).size, jobs.length);
-  assert.equal(new Set(jobs.map((j) => j.id)).size, 7);
+  assert.equal(new Set(jobs.map((j) => j.id)).size, 8);
 });
 
 test('what people type leads to the right job', () => {
   const want = {
+    'mumbai game': 'Play a driving game',
     'photo location': 'Remove the location from a photo',
     exif: 'Remove the location from a photo',
     'how do I remove GPS from my photos?': 'Remove the location from a photo',
